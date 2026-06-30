@@ -1,0 +1,38 @@
+flowchart LR
+    M1[Koordinasi manual] --> X[Efektivitas layanan support rendah]
+    M2[Ketergantungan pada individu] --> X
+    T1[Tidak ada alur baku] --> X
+    T2[Eskalasi belum terstandar] --> X
+    D1[Histori tidak konsisten] --> X
+    D2[Prioritas tidak terdokumentasi baik] --> X
+    S1[Media komunikasi tersebar] --> X
+    S2[Dokumen bukti terpisah] --> X
+    K1[Tidak ada dashboard kinerja] --> X
+    K2[Laporan manday belum terkontrol] --> X
+    K3[Kepuasan pelanggan tidak terdokumentasi] --> X
+
+    subgraph Manusia
+        M1
+        M2
+    end
+
+    subgraph Metode
+        T1
+        T2
+    end
+
+    subgraph Data
+        D1
+        D2
+    end
+
+    subgraph Media
+        S1
+        S2
+    end
+
+    subgraph Pengendalian
+        K1
+        K2
+        K3
+    end

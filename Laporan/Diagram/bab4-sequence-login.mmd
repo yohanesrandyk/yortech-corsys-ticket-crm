@@ -1,0 +1,14 @@
+sequenceDiagram
+    actor User
+    participant LoginPage
+    participant AuthController
+    participant UserModel
+    participant Session
+
+    User->>LoginPage: Input email dan password
+    LoginPage->>AuthController: Kirim data login
+    AuthController->>UserModel: Cari user berdasarkan email
+    UserModel-->>AuthController: Data user
+    AuthController->>AuthController: Validasi password
+    AuthController->>Session: Simpan sesi login
+    AuthController-->>User: Redirect ke dashboard

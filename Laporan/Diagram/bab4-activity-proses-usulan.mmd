@@ -1,0 +1,15 @@
+flowchart LR
+    A[Client atau Super Client membuat tiket] --> B[Sistem menyimpan tiket dan histori awal]
+    B --> C[Sistem mengirim notifikasi tiket baru ke IT project owner]
+    C --> D{Siapa yang mulai menangani?}
+    D -->|Manager menugaskan| E[Ticket diassign ke engineer]
+    D -->|Engineer mengambil sendiri| F[Engineer mulai handle tiket]
+    E --> G[Engineer menangani tiket]
+    F --> G
+    G --> H[Engineer update status, risk, manday, dan unggah bukti]
+    H --> I[Status berubah menjadi Done IT]
+    I --> J[Client atau Super Client meninjau hasil]
+    J -->|Setuju| K[Tiket ditutup dan dapat diberi rating]
+    J -->|Belum sesuai| L[Tiket dikembalikan untuk re-handle]
+    L --> G
+    K --> M[Manager dan Admin memantau dashboard serta laporan]

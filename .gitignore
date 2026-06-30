@@ -1,0 +1,50 @@
+# Laravel
+Aplikasi/.env
+Aplikasi/.env.backup
+Aplikasi/.env.production
+Aplikasi/vendor/
+Aplikasi/node_modules/
+Aplikasi/public/hot
+Aplikasi/public/storage
+Aplikasi/storage/app/public/
+Aplikasi/storage/framework/cache/
+Aplikasi/storage/framework/sessions/
+Aplikasi/storage/framework/views/
+Aplikasi/storage/logs/
+Aplikasi/bootstrap/cache/
+
+# Frontend build output
+Aplikasi/public/build/
+
+# Metronic theme (271MB, third-party asset)
+Aplikasi/public/themes/
+
+# Composer
+Aplikasi/composer.phar
+
+# PHPUnit
+Aplikasi/.phpunit.result.cache
+Aplikasi/coverage/
+
+# IDE & OS
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python scripts (data migration utilities, not part of app)
+*.py
+__pycache__/
+*.pyc
+
+# PlantUML
+plantuml.jar
+
+# Laporan skripsi (79MB — docx, screenshots, diagrams)
+# Laporan/
+
+# Logs
+*.log

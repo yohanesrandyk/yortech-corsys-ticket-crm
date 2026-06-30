@@ -1,0 +1,130 @@
+classDiagram
+    class Client {
+        +id : bigint
+        +name : string
+        +address : string
+        +area : string
+        +email : string
+        +phone : string
+    }
+    class User {
+        +id : bigint
+        +name : string
+        +email : string
+        +phone : string
+        +client_id : bigint
+        +telegram_chat_id : bigint
+    }
+    class Role {
+        +id : bigint
+        +code : string
+        +name : string
+    }
+    class Permission {
+        +id : bigint
+        +code : string
+        +name : string
+    }
+    class Project {
+        +id : bigint
+        +code : string
+        +name : string
+        +client_id : bigint
+    }
+    class Module {
+        +id : bigint
+        +code : string
+        +name : string
+        +project_id : bigint
+    }
+    class IssueType {
+        +id : bigint
+        +code : string
+        +description : string
+    }
+    class Ticket {
+        +id : bigint
+        +code : string
+        +project_id : bigint
+        +module_id : bigint
+        +issue_type_id : bigint
+        +created_by : bigint
+        +assigned_user_id : bigint
+        +secondary_assigned_user_id : bigint
+        +approved_by_user_id : bigint
+        +flow_id : bigint
+        +mandays_count : int
+        +rate : tinyint
+        +internal_deadline : date
+        +closed_at : date
+    }
+    class Flow {
+        +id : bigint
+        +code : string
+        +name : string
+        +action_key : string
+        +workspace_side : string
+        +sort_order : int
+        +is_active : boolean
+    }
+    class History {
+        +id : bigint
+        +ticket_id : bigint
+        +user_id : bigint
+        +prev_flow_id : bigint
+        +flow_id : bigint
+        +keterangan : string
+    }
+    class Attachment {
+        +id : bigint
+        +ticket_id : bigint
+        +history_id : bigint
+        +uploaded_by_user_id : bigint
+        +code : string
+        +path : string
+    }
+    class Mandays {
+        +id : bigint
+        +client_id : bigint
+        +project_id : bigint
+        +free_days : int
+        +cost_per_day : int
+        +maintenance_start_date : date
+        +maintenance_expiry_date : date
+    }
+    class Invoice {
+        +id : bigint
+        +code : string
+        +mandays_id : bigint
+        +client_id : bigint
+        +project_id : bigint
+        +period_start : date
+        +period_end : date
+        +overused_days : int
+        +total : int
+        +status : string
+        +paid_by_user_id : bigint
+    }
+
+    Client "1" --> "0..*" User : memiliki
+    Client "1" --> "0..*" Project : memiliki
+    Client "1" --> "0..*" Mandays : kontrak
+    Client "1" --> "0..*" Invoice : tagihan
+    User "0..*" --> "0..*" Role : memiliki
+    Role "0..*" --> "0..*" Permission : memiliki
+    Project "1" --> "0..*" Module : terdiri_dari
+    Project "1" --> "0..*" Ticket : memiliki
+    Project "1" --> "0..*" Mandays : cakupan
+    Project "1" --> "0..*" Invoice : referensi
+    Module "1" --> "0..*" Ticket : referensi
+    IssueType "1" --> "0..*" Ticket : jenis
+    User "1" --> "0..*" Ticket : pembuat
+    User "1" --> "0..*" Ticket : handler
+    User "1" --> "0..*" Ticket : approver
+    Flow "1" --> "0..*" Ticket : status
+    Ticket "1" --> "0..*" History : histori
+    Ticket "1" --> "0..*" Attachment : lampiran
+    History "1" --> "0..*" Attachment : bukti
+    Flow "1" --> "0..*" History : current
+    Flow "1" --> "0..*" History : previous
+    Mandays "1" --> "0..*" Invoice : dasar_tagihan

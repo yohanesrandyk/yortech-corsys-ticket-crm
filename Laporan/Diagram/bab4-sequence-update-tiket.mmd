@@ -1,0 +1,27 @@
+sequenceDiagram
+    actor Pengguna as Manager / Engineer / Client
+    participant DetailTicket
+    participant TicketController
+    participant FlowService
+    participant TicketModel
+    participant HistoryModel
+    participant AttachmentModel
+    participant TelegramController
+
+    Pengguna->>DetailTicket: Pilih flow, isi catatan/rating/mandays
+    DetailTicket->>TicketController: Submit perubahan ticket
+    TicketController->>FlowService: Validasi flow terhadap role dan state ticket
+    FlowService->>TicketModel: Terapkan perubahan flow dan field terkait
+    TicketController->>TicketModel: Simpan ticket
+    TicketController->>HistoryModel: Simpan histori perubahan flow
+    opt Jika ada lampiran bukti
+        TicketController->>AttachmentModel: Simpan bukti tambahan
+    end
+    alt Flow mark_done
+        TicketController->>TelegramController: Kirim notifikasi ke client
+    else Flow close_ticket
+        TicketController->>TelegramController: Kirim notifikasi ticket ditutup
+    else Flow lain
+        TicketController-->>Pengguna: Update tanpa notifikasi Telegram
+    end
+    TicketController-->>Pengguna: Tampilkan hasil update

@@ -1,0 +1,147 @@
+@startuml bab4-usecase-diagram
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam dpi 150
+skinparam actorStyle awesome
+
+skinparam actor {
+    BorderColor #2C4A7C
+    BackgroundColor #DDE6F5
+    FontColor #173153
+    FontSize 11
+    FontStyle bold
+}
+
+skinparam usecase {
+    BorderColor #4A6FA5
+    BackgroundColor #F0F4FA
+    FontColor #1a1a2e
+    FontSize 10
+    BorderThickness 1.5
+}
+
+skinparam rectangle {
+    BorderColor #173153
+    BorderThickness 2
+    BackgroundColor #FAFBFF
+    FontColor #173153
+    FontStyle bold
+    FontSize 12
+}
+
+skinparam ArrowColor #4A6FA5
+
+left to right direction
+
+actor "Admin" as Admin
+actor "Manager" as Manager
+actor "Engineer" as Engineer
+
+rectangle "CorSys Ticket Support CRM" {
+
+    together {
+        usecase "Login" as UC1
+        usecase "Kelola Profil" as UC3
+    }
+
+    together {
+        usecase "Lihat Dashboard" as UC2
+        usecase "Lihat Daftar Tiket" as UC5
+    }
+
+    together {
+        usecase "Lihat Detail Tiket" as UC6
+        usecase "Buat Tiket" as UC4
+    }
+
+    together {
+        usecase "Update Status Tiket" as UC7
+        usecase "Upload Lampiran Bukti" as UC8
+    }
+
+    together {
+        usecase "Tutup / Kembalikan Tiket" as UC9
+        usecase "Lihat Laporan Tiket" as UC10
+    }
+
+    together {
+        usecase "Lihat Laporan\nKepuasan Pelanggan" as UC11
+        usecase "Buat Tiket via\nTelegram" as UC12
+    }
+
+    usecase "Kelola Tiket via\nNotifikasi Telegram" as UC13
+
+    ' Force vertical ordering between rows
+    UC1 -[hidden]down- UC2
+    UC2 -[hidden]down- UC6
+    UC6 -[hidden]down- UC7
+    UC7 -[hidden]down- UC9
+    UC9 -[hidden]down- UC12
+    UC12 -[hidden]down- UC13
+}
+
+actor "Super\nClient" as SuperClient
+actor "Client" as Client
+
+' Admin
+Admin --> UC1
+Admin --> UC3
+Admin --> UC2
+Admin --> UC5
+Admin --> UC6
+Admin --> UC4
+Admin --> UC7
+Admin --> UC8
+Admin --> UC10
+Admin --> UC11
+Admin --> UC12
+
+' Manager
+Manager --> UC1
+Manager --> UC3
+Manager --> UC2
+Manager --> UC5
+Manager --> UC6
+Manager --> UC7
+Manager --> UC8
+Manager --> UC10
+Manager --> UC11
+
+' Engineer
+Engineer --> UC1
+Engineer --> UC3
+Engineer --> UC2
+Engineer --> UC5
+Engineer --> UC6
+Engineer --> UC7
+Engineer --> UC8
+Engineer --> UC13
+
+' Super Client
+UC1 --> SuperClient
+UC3 --> SuperClient
+UC2 --> SuperClient
+UC4 --> SuperClient
+UC5 --> SuperClient
+UC6 --> SuperClient
+UC9 --> SuperClient
+UC10 --> SuperClient
+UC11 --> SuperClient
+UC12 --> SuperClient
+UC13 --> SuperClient
+
+' Client
+UC1 --> Client
+UC2 --> Client
+UC3 --> Client
+UC4 --> Client
+UC5 --> Client
+UC6 --> Client
+UC9 --> Client
+UC10 --> Client
+UC11 --> Client
+UC12 --> Client
+UC13 --> Client
+
+@enduml

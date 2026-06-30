@@ -1,0 +1,85 @@
+%%{init: {"layout": "elk", "theme": "base", "themeVariables": {"primaryColor": "#EEF3FA", "primaryBorderColor": "#4A6FA5", "primaryTextColor": "#1a1a2e", "lineColor": "#6B8CBE", "clusterBkg": "#FAFBFF", "clusterBorder": "#173153", "fontFamily": "Arial"}}}%%
+flowchart LR
+    Admin[Admin]
+    Manager[Manager]
+    Engineer[Engineer]
+    SuperClient[Super Client]
+    Client[Client]
+
+    subgraph System["CorSys Ticket Support CRM"]
+        UC1((Login))
+        UC2((Lihat Dashboard))
+        UC3((Kelola Profil))
+        UC4((Buat Tiket))
+        UC5((Lihat Daftar Tiket))
+        UC6((Lihat Detail Tiket))
+        UC7((Update Status Tiket))
+        UC8((Upload Lampiran Bukti))
+        UC9((Tutup / Kembalikan Tiket))
+        UC10((Lihat Laporan Tiket))
+        UC11((Lihat Laporan Kepuasan Pelanggan))
+        UC12((Buat Tiket via Telegram))
+        UC13((Respons Tiket via Notifikasi Telegram))
+        UC14((Lihat Invoice Mandays))
+        UC15((Lihat Laporan SLA Breach))
+        UC16((Lihat Retention Dashboard))
+    end
+
+    Admin --> UC1
+    Admin --> UC2
+    Admin --> UC3
+    Admin --> UC4
+    Admin --> UC5
+    Admin --> UC6
+    Admin --> UC7
+    Admin --> UC8
+    Admin --> UC10
+    Admin --> UC11
+    Admin --> UC12
+    Admin --> UC14
+    Admin --> UC15
+    Admin --> UC16
+
+    Manager --> UC1
+    Manager --> UC2
+    Manager --> UC3
+    Manager --> UC5
+    Manager --> UC6
+    Manager --> UC7
+    Manager --> UC8
+    Manager --> UC10
+    Manager --> UC11
+    Manager --> UC14
+    Manager --> UC15
+    Manager --> UC16
+
+    Engineer --> UC1
+    Engineer --> UC2
+    Engineer --> UC3
+    Engineer --> UC5
+    Engineer --> UC6
+    Engineer --> UC7
+    Engineer --> UC8
+
+    SuperClient --> UC1
+    SuperClient --> UC2
+    SuperClient --> UC3
+    SuperClient --> UC4
+    SuperClient --> UC5
+    SuperClient --> UC6
+    SuperClient --> UC9
+    SuperClient --> UC10
+    SuperClient --> UC11
+    SuperClient --> UC12
+    SuperClient --> UC13
+
+    Client --> UC1
+    Client --> UC2
+    Client --> UC3
+    Client --> UC4
+    Client --> UC5
+    Client --> UC6
+    Client --> UC9
+    Client --> UC10
+    Client --> UC12
+    Client --> UC13

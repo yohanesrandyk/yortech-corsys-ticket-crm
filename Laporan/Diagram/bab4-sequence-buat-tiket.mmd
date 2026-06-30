@@ -1,0 +1,16 @@
+sequenceDiagram
+    actor Pengguna as Client / Super Client / Admin
+    participant TicketForm
+    participant TicketController
+    participant TicketModel
+    participant HistoryModel
+    participant AttachmentModel
+
+    Pengguna->>TicketForm: Isi form ticket
+    TicketForm->>TicketController: Submit data ticket
+    TicketController->>TicketModel: Simpan ticket baru
+    TicketController->>HistoryModel: Simpan histori awal
+    opt Jika ada lampiran
+        TicketController->>AttachmentModel: Simpan lampiran
+    end
+    TicketController-->>Pengguna: Tampilkan pesan berhasil

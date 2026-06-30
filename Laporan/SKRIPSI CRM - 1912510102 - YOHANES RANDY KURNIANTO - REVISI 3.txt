@@ -1,0 +1,1008 @@
+Rancang Bangun Sistem Informasi Ticket Support Berbasis CRM dengan Integrasi Telegram Bot untuk Meningkatkan Retensi Pelanggan pada PT Intisoft Mitra Sejahtera
+
+
+
+
+
+
+
+
+Oleh:
+
+YOHANES RANDY KURNIANTO
+NIM : 1912510102
+
+
+
+
+
+
+
+
+
+
+PROGRAM STUDI SISTEM INFORMASI
+ FAKULTAS TEKNOLOGI INFORMASI
+UNIVERSITAS BUDI LUHUR
+
+JAKARTA
+ 2026
+
+Rancang Bangun Sistem Informasi Ticket Support Berbasis CRM dengan Integrasi Telegram Bot untuk Meningkatkan Retensi Pelanggan pada PT Intisoft Mitra Sejahtera
+
+Diajukan untuk memenuhi salah satu persyaratan memperoleh gelar Ahli Sarjana Komputer (S.Kom) 
+
+
+
+Oleh:
+
+YOHANES RANDY KURNIANTO
+NIM : 1912510102
+
+
+
+
+
+
+
+
+
+
+PROGRAM STUDI SISTEM INFORMASI
+ FAKULTAS TEKNOLOGI INFORMASI
+UNIVERSITAS BUDI LUHUR
+
+JAKARTA
+ 2026
+
+
+PERSETUJUAN TUGAS AKHIR
+
+Disetujui untuk dipertahankan dalam sidang Tugas Akhir periode semester Genap tahun ajaran 2025/2026
+
+Jakarta, 13 Juli 2026
+Dosen Pembimbing
+
+
+( Lis Suryadi, S.Kom., M.Kom. ) 
+
+
+
+
+
+
+
+
+
+
+
+ABSTRAK
+
+Rancang Bangun Sistem Informasi Ticket Support Berbasis CRM dengan Integrasi Telegram Bot untuk Meningkatkan Retensi Pelanggan pada PT Intisoft Mitra Sejahtera
+
+Oleh : Yohanes Randy Kurnianto (1912510102)
+
+PT Intisoft Mitra Sejahtera merupakan perusahaan teknologi informasi yang bergerak di bidang solusi perbankan dan keuangan digital dengan lebih dari 51 klien aktif dari segmen BPR, BPRS, Bank Umum, Koperasi, dan Multifinance. Pasca implementasi sistem, perusahaan menghadapi tantangan dalam mengelola layanan dukungan teknis secara terstruktur. Proses penanganan keluhan masih dilakukan melalui percakapan personal, surat elektronik, dan pesan instan sehingga data tersebar, histori tidak terdokumentasi, status penanganan sulit dipantau, dan manajemen tidak memiliki data agregat untuk mengukur kepuasan klien. Kondisi ini meningkatkan risiko penurunan loyalitas klien yang berpotensi berpindah ke kompetitor.
+Penelitian ini bertujuan merancang dan membangun sistem informasi ticket support berbasis web dengan pendekatan Customer Relationship Management (CRM) pada tahap retensi. Metode pengembangan yang digunakan adalah waterfall dengan tahapan identifikasi masalah, pengumpulan data, analisis kebutuhan, perancangan sistem, implementasi, dan pengujian fungsional berbasis black box. Sistem dibangun menggunakan framework Laravel, MySQL, dan Metronic UI Template, serta menerapkan Role Based Access Control (RBAC) dengan lima peran pengguna, yaitu admin, manager, engineer, Super Client, dan client.
+Hasil penelitian berupa aplikasi CorSys Ticket Support CRM yang menyediakan fitur pencatatan dan pengelolaan tiket dengan alur status terstruktur, pelacakan histori interaksi, unggah lampiran bukti, dashboard kinerja per peran, laporan tiket periodik, invoice manday maintenance, laporan SLA breach, retention dashboard, dan laporan kepuasan pelanggan berbasis rating tiket. Laporan kepuasan pelanggan menampilkan rata-rata rating per klien beserta indikator status kepuasan sebagai instrumen keputusan retensi. Pengujian fungsional menunjukkan seluruh skenario utama berjalan sesuai kebutuhan. Sistem ini tidak hanya menyelesaikan permasalahan operasional helpdesk, tetapi juga menghadirkan beberapa keluaran informasi manajerial yang mendukung evaluasi dan pengambilan keputusan retensi klien secara proaktif.
+Kata Kunci: sistem informasi, ticket support, helpdesk, customer relationship management, retensi pelanggan, Laravel, RBAC, kepuasan pelanggan
+
+
+
+
+
+
+PERNYATAAN TIDAK PLAGIAT
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+KATA PENGANTAR
+
+Puji syukur penulis panjatkan kepada Tuhan Yang Maha Esa atas rahmat dan karunia-Nya sehingga laporan tugas akhir yang berjudul "Rancang Bangun Sistem Informasi Ticket Support Berbasis CRM dengan Integrasi Telegram Bot untuk Meningkatkan Retensi Pelanggan pada PT Intisoft Mitra Sejahtera" dapat diselesaikan dengan baik.
+Tugas akhir ini disusun sebagai salah satu syarat kelulusan Program Sarjana Strata 1 (S-1) Program Studi Sistem Informasi, Fakultas Teknologi Informasi, Universitas Budi Luhur. Penelitian dilakukan pada PT Intisoft Mitra Sejahtera yang bergerak di bidang solusi teknologi informasi perbankan dan keuangan digital.
+Dalam proses penyusunan laporan ini, penulis banyak mendapat bimbingan, arahan, dan bantuan dari berbagai pihak. Oleh karena itu, penulis menyampaikan terima kasih yang sebesar-besarnya kepada:
+Bapak Dr. Ir. Wendi Usino, M.Sc., M.M., selaku Rektor Universitas Budi Luhur.
+Bapak Dr. Deni Mahdiana, S.Kom., M.M., M.Kom., selaku Dekan Fakultas Teknologi Informasi Universitas Budi Luhur.
+Bapak Bima Cahya Putra, S.Kom., M.Kom., selaku Ketua Program Studi Sistem Informasi Fakultas Teknologi Informasi Universitas Budi Luhur.
+Bapak Lis Suryadi, S.Kom., M.Kom, selaku Dosen Pembimbing yang telah meluangkan waktu untuk memberikan bimbingan, arahan, dan masukan selama proses penyusunan tugas akhir ini.
+Seluruh dosen dan staf Program Studi Sistem Informasi Fakultas Teknologi Informasi Universitas Budi Luhur yang telah memberikan ilmu dan dukungan selama masa perkuliahan.
+Pimpinan dan seluruh jajaran PT Intisoft Mitra Sejahtera yang telah memberikan izin dan kemudahan dalam pelaksanaan riset.
+Orang tua dan keluarga yang senantiasa memberikan doa, dukungan moral, dan semangat yang tidak ternilai.
+Penulis menyadari bahwa laporan tugas akhir ini masih jauh dari sempurna. Oleh karena itu, saran dan kritik yang membangun sangat diharapkan demi perbaikan di masa mendatang. Semoga laporan ini dapat memberikan manfaat bagi pembaca, peneliti selanjutnya, dan pihak-pihak yang membutuhkan.
+Jakarta, Juli 2026
+Penulis,
+ 
+Yohanes Randy Kurniayanto
+NIM: 1912510102
+
+DAFTAR TABEL
+
+Tabel 2.1 Simbol Use Case Diagram	ix
+Tabel 2.2 Simbol Activity Diagram	x
+Tabel 2.3 Simbol Class Diagram	xi
+Tabel 2.4 Simbol Sequence Diagram	xii
+Tabel 2.5 Simbol Diagram Fishbone	xiii
+Tabel 2.6 Simbol Flowchart	xiv
+Tabel 2.7 Penelitian Terdahulu	10
+Tabel 4.1 Use Case Narrative: Login	23
+Tabel 4.2 Use Case Narrative: Buat Tiket	24
+Tabel 4.3 Use Case Narrative: Update Status Tiket	25
+Tabel 4.4 Use Case Narrative: Tutup atau Kembalikan Tiket	25
+Tabel 4.5 Use Case Narrative: Lihat Laporan Kepuasan Pelanggan	26
+Tabel 4.6 Use Case Narrative: Buat Tiket via Telegram	27
+Tabel 4.7 Use Case Narrative: Kelola Tiket via Notifikasi Telegram	28
+Tabel 4.8 Rancangan Masukan Form Login	31
+Tabel 4.9 Rancangan Masukan Form Pembuatan Tiket	32
+Tabel 4.10 Rancangan Masukan Form Update Tiket	32
+Tabel 4.11 Rancangan Masukan Form Master Data	32
+Tabel 4.12 Rancangan Keluaran Dashboard Operasional	33
+Tabel 4.13 Rancangan Keluaran Laporan Tiket	33
+Tabel 4.14 Rancangan Keluaran Laporan Kepuasan Pelanggan	34
+
+
+
+
+
+
+
+
+
+
+DAFTAR GAMBAR
+
+Gambar 3.1 Diagram Alir Tahapan Penelitian	15
+Gambar 4.1 Struktur Organisasi PT Intisoft Mitra Sejahtera yang Relevan dengan Penelitian	20
+Gambar 4.2 Activity Diagram Proses Bisnis Berjalan	20
+Gambar 4.3 Fishbone Diagram Analisis Masalah	21
+Gambar 4.4 Use Case Diagram	23
+Gambar 4.5 Activity Diagram Proses Bisnis Usulan	29
+Gambar 4.6 Class Diagram	31
+Gambar 4.7 Struktur Menu Sistem	31
+Gambar 4.8 Sequence Diagram Login	35
+Gambar 4.9 Sequence Diagram Pembuatan Tiket	36
+Gambar 4.10 Sequence Diagram Update Tiket	36
+Gambar Lampiran A.1 Dokumentasi Alur Manual Tiket Baru ke On Handle	41
+Gambar Lampiran A.2 Dokumentasi Alur Manual Progress Tiket	41
+Gambar Lampiran A.3 Dokumentasi Alur Manual Penutupan Tiket	42
+Gambar Lampiran B.1 Placeholder Dokumen Masukan Sistem Berjalan - Permintaan Dukungan Pelanggan	[Tambahkan setelah bukti tersedia]
+Gambar Lampiran B.2 Placeholder Dokumen Masukan Sistem Berjalan - Detail Penanganan Keluhan	[Tambahkan setelah bukti tersedia]
+Gambar Lampiran D.1 Tampilan Form Login	42
+Gambar Lampiran C.1 Tampilan Halaman Dashboard Operasional	43
+Gambar Lampiran E.1 Tampilan Halaman Data Client	43
+Gambar Lampiran D.4 Tampilan Form Master Data (Client)	44
+Gambar Lampiran E.2 Tampilan Halaman Detail Client	44
+Gambar Lampiran E.3 Tampilan Halaman Data Project	45
+Gambar Lampiran E.4 Tampilan Form Data Project	45
+Gambar Lampiran E.5 Tampilan Halaman Data Module	46
+Gambar Lampiran E.6 Tampilan Form Data Module	46
+Gambar Lampiran E.7 Tampilan Halaman Data Tipe Issue	47
+Gambar Lampiran E.8 Tampilan Form Data Tipe Issue	47
+Gambar Lampiran E.9 Tampilan Halaman Data User	48
+Gambar Lampiran E.10 Tampilan Form Data User	48
+Gambar Lampiran E.11 Tampilan Halaman Profil Pengguna	49
+Gambar Lampiran E.12 Tampilan Halaman Daftar Tiket	49
+Gambar Lampiran D.2 Tampilan Form Pembuatan Tiket	50
+Gambar Lampiran D.3 Tampilan Form Update Tiket	50
+Gambar Lampiran E.13 Tampilan Halaman Penutupan Tiket	51
+Gambar Lampiran E.14 Tampilan Halaman Tiket Status Done IT	51
+Gambar Lampiran C.2 Tampilan Halaman Laporan Tiket	52
+Gambar Lampiran C.3 Tampilan Halaman Laporan Kepuasan Pelanggan	52
+Gambar Lampiran C.4 Placeholder Halaman Invoice Mandays	[Tambahkan setelah screenshot tersedia]
+Gambar Lampiran C.5 Placeholder Halaman Laporan SLA Breach	[Tambahkan setelah screenshot tersedia]
+Gambar Lampiran C.6 Placeholder Halaman Retention Dashboard	[Tambahkan setelah screenshot tersedia]
+Gambar Lampiran F.1 Tampilan Telegram Start	53
+Gambar Lampiran F.2 Tampilan Daftar Perintah Telegram	53
+Gambar Lampiran F.3 Tampilan Proses Link Akun Telegram	54
+Gambar Lampiran F.4 Tampilan Panduan Telegram Bot	54
+Gambar Lampiran F.5 Tampilan Telegram Buat Tiket Baru	55
+Gambar Lampiran F.6 Tampilan Telegram Pilih Modul	55
+Gambar Lampiran F.7 Tampilan Telegram Pilih Jenis Ticket	56
+Gambar Lampiran F.8 Tampilan Telegram Isi Subject	56
+Gambar Lampiran F.9 Tampilan Telegram Isi Deskripsi	57
+Gambar Lampiran F.10 Tampilan Telegram Tiket Berhasil Dibuat	57
+
+Gambar Lampiran F.11 Tampilan Telegram Tutup Tiket	58
+Gambar Lampiran F.12 Tampilan Telegram Pemberian Rating	59
+Gambar Lampiran F.13 Tampilan Telegram Tiket Berhasil Ditutup	59
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DAFTAR SIMBOL
+
+Tabel 2.1 Simbol Use Case Diagram
+
+
+
+
+Tabel 2.2 Simbol Activity Diagram
+
+
+
+Tabel 2.3 Simbol Class Diagram
+
+
+
+Tabel 2.4 Simbol Sequence Diagram
+
+
+
+
+
+Tabel 2.5 Simbol Diagram Fishbone
+
+
+
+Tabel 2.6 Simbol Flowchart
+
+
+
+DAFTAR ISI
+
+
+
+
+BAB I
+PENDAHULUAN
+
+1.1. 	Latar Belakang
+Transformasi digital mendorong perusahaan penyedia jasa teknologi informasi untuk memberikan layanan purnajual yang lebih cepat, terukur, dan terdokumentasi. PT Intisoft Mitra Sejahtera adalah salah satu perusahaan teknologi informasi di Indonesia yang bergerak di bidang solusi perbankan dan keuangan digital melalui produk unggulannya, CorSys Core Banking System. Perusahaan ini telah melayani lebih dari 51 klien aktif dari segmen institusi keuangan, termasuk BPR, BPRS, Bank Umum, Koperasi, dan Multifinance, dengan pengalaman lebih dari 22 tahun di industri. Setelah proses implementasi sistem selesai dilakukan, kebutuhan klien tidak berhenti pada tahap penggunaan awal, melainkan berlanjut pada layanan konsultasi, pelaporan kendala, permintaan perubahan sistem, dan monitoring penyelesaian pekerjaan secara berkelanjutan.
+Kondisi tersebut menuntut adanya sistem yang mampu mengelola interaksi dengan klien secara terstruktur agar kualitas layanan tetap terjaga. Pada praktiknya, proses penanganan keluhan dan permintaan dukungan teknis masih sering dilakukan melalui percakapan personal, surat elektronik, dan pesan instan. Cara kerja tersebut menimbulkan beberapa masalah, seperti data keluhan tersebar pada banyak media, tidak adanya nomor tiket yang konsisten, status penanganan sulit dipantau, histori aktivitas tidak terdokumentasi dengan baik, dan manajemen kesulitan mengukur performa tim support serta tingkat kepuasan klien. Akibatnya, perusahaan berisiko mengalami keterlambatan respons, duplikasi pekerjaan, miskomunikasi dengan klien, serta menurunnya loyalitas klien yang berpotensi berpindah ke kompetitor.
+Aplikasi CorSys Ticket Support CRM dikembangkan untuk menjawab kebutuhan tersebut melalui pendekatan sistem informasi berbasis web yang mendukung proses pencatatan tiket, distribusi penanganan, pelacakan histori, unggah lampiran bukti, monitoring dashboard, pelaporan tiket, pengelolaan manday pada tiket support, dan laporan kepuasan pelanggan berbasis rating. Sistem ini tidak hanya berfungsi sebagai helpdesk operasional, tetapi juga sebagai sarana pengelolaan hubungan pelanggan pada tahap retensi karena perusahaan dapat menjaga komunikasi layanan, kecepatan respons, transparansi progres penyelesaian masalah, dan pemantauan tingkat kepuasan klien secara agregat.
+Berdasarkan panduan tugas akhir peminatan Enterprise System/CRM, penelitian ini mengikuti skema CRM Pilihan 2, yaitu berfokus pada salah satu tahapan CRM, yakni retain, dengan seluruh fitur utama aplikasi berjalan. Penelitian ini juga menghasilkan lebih dari dua keluaran laporan untuk kebutuhan pengambilan keputusan dan memperlihatkan keterkaitan antara proses bisnis, model data, serta solusi aplikasi dalam meningkatkan loyalitas pelanggan. Oleh sebab itu, penelitian ini diarahkan pada perancangan dan pengembangan sistem informasi ticket support berbasis CRM yang dapat meningkatkan efektivitas layanan dukungan teknis, memperkuat kontrol internal, dan mendukung keputusan retensi klien melalui data kepuasan pelanggan.
+
+1.2. 	Masalah
+a.	Identifikasi Masalah
+Berdasarkan kondisi yang diamati pada proses layanan dukungan teknis, masalah yang dapat diidentifikasi adalah sebagai berikut:
+Pencatatan keluhan pelanggan belum terpusat sehingga informasi sering tersebar di beberapa media komunikasi.
+Pelanggan dan manajemen belum memperoleh visibilitas status penanganan tiket secara real time.
+Penugasan engineer, proses pengecekan, dan proses persetujuan belum terdokumentasi dalam satu alur kerja yang jelas.
+Riwayat perubahan status, catatan aktivitas, dan bukti penyelesaian belum tersimpan secara konsisten.
+Pengendalian prioritas masalah dan target penyelesaian belum dilakukan secara sistematis.
+Manajemen belum memiliki dashboard kinerja dan laporan periodik yang memadai untuk mengevaluasi kualitas layanan.
+Penggunaan manday pada tiket support berpotensi tidak terkontrol apabila tidak didukung oleh data tiket yang akurat.
+Belum tersedia laporan kepuasan pelanggan yang dapat digunakan manajemen untuk mengidentifikasi klien yang berisiko berpindah ke kompetitor akibat ketidakpuasan terhadap layanan support.
+b.	Batasan Masalah
+Agar penelitian lebih terarah, batasan masalah yang digunakan adalah sebagai berikut:
+Sistem yang dibahas adalah aplikasi CorSys Ticket Support CRM berbasis web.
+Fokus CRM pada penelitian ini berada pada tahap retain, yaitu mempertahankan klien institusi keuangan melalui peningkatan kualitas layanan dukungan teknis dan penyediaan laporan kepuasan pelanggan berbasis penilaian tiket.
+Aktor sistem dibatasi pada admin, manager, engineer, super client, dan client. Peran super client memiliki kemampuan melihat seluruh tiket yang berkaitan dengan perusahaannya dan membuat tiket baru, berbeda dengan client biasa yang hanya dapat melihat tiket miliknya sendiri.
+Proses utama yang dibahas meliputi autentikasi pengguna, pengelolaan tiket, pengelolaan proyek dan modul, pelacakan histori, unggah lampiran, dashboard, laporan tiket, laporan kepuasan pelanggan, invoice mandays, laporan SLA breach, retention dashboard, serta pembuatan tiket dan respons client melalui Telegram Bot.
+Penelitian tidak membahas integrasi pembayaran online, laporan keuangan terintegrasi, maupun pengembangan aplikasi mobile native.
+Pengujian sistem dibatasi pada pengujian fungsional berbasis skenario penggunaan dan validasi kebutuhan pengguna.
+c.	Rumusan Masalah
+Perumusan masalah pada penelitian ini adalah sebagai berikut:
+Bagaimana merancang sistem informasi ticket support berbasis web yang terintegrasi untuk mendukung proses layanan pelanggan?
+Bagaimana menerapkan konsep CRM pada proses penanganan keluhan pelanggan agar hubungan perusahaan dengan pelanggan dapat dipertahankan?
+Bagaimana membangun mekanisme pengelolaan tiket yang meliputi pembuatan tiket, penetapan prioritas, penanganan, pengecekan, persetujuan, dan pelaporan?
+Bagaimana menyediakan dashboard dan laporan yang dapat digunakan oleh pelanggan, engineer, dan manajemen untuk pengambilan keputusan?
+
+1.3 	Tujuan dan Manfaat Penelitian
+a. 	Tujuan Penelitian
+		Tujuan penelitian ini adalah:
+Merancang dan membangun sistem informasi ticket support berbasis web yang terintegrasi dengan proses layanan pelanggan PT Intisoft Mitra Sejahtera.
+Menerapkan konsep CRM pada aktivitas dukungan teknis agar perusahaan dapat meningkatkan kepuasan dan loyalitas klien institusi keuangan.
+Menyediakan mekanisme monitoring status tiket, histori penanganan, dan evaluasi kinerja tim support secara terukur.
+Menghasilkan dashboard dan laporan manajerial yang dapat membantu pengambilan keputusan terkait kualitas layanan dan monitoring penggunaan manday pada tiket support.
+Menghasilkan laporan kepuasan pelanggan berbasis rating tiket sebagai instrumen CRM untuk mendukung keputusan retensi klien dan identifikasi klien yang membutuhkan perhatian khusus.
+b.	Manfaat Penulisan
+		Manfaat penelitian ini adalah:
+Bagi perusahaan, sistem membantu standarisasi proses layanan support, mempercepat respons, dan memperkuat kontrol operasional.
+Bagi pelanggan, sistem memberikan transparansi progres penanganan masalah dan mempermudah penyampaian keluhan atau permintaan perubahan.
+Bagi manajemen, sistem menyediakan data historis, dashboard, dan laporan yang mendukung evaluasi performa layanan.
+Bagi penulis, penelitian menjadi sarana penerapan ilmu analisis sistem, perancangan basis data, pengembangan aplikasi web, dan penerapan konsep CRM.
+Bagi akademik, hasil penelitian dapat menjadi referensi untuk pengembangan topik enterprise system, CRM, dan helpdesk berbasis web.
+
+1.4 	Sistematika Penulisan
+Laporan penelitian ini disusun dalam lima bab dengan sistematika sebagai berikut:
+BAB 1 - PENDAHULUAN
+Berisi berisi pendahuluan yang menjelaskan latar belakang, identifikasi masalah, perumusan masalah, batasan masalah, tujuan penelitian, manfaat penelitian, dan gambaran umum susunan laporan.
+BAB 2 - TINJAUAN PUSTAKA
+Berisi studi pustaka yang memaparkan teori-teori umum, teori khusus yang berkaitan dengan CRM, helpdesk, ticketing system, UML, basis data, pengujian, serta tools yang digunakan dalam pembangunan aplikasi.
+BAB 3 - METODOLOGI PENELITIAN
+Berisi metodologi penelitian yang menjelaskan tahapan penelitian, teknik pengumpulan data, teknik analisis, metode perancangan, metode implementasi, metode pengujian, serta perbedaan penelitian ini dengan penelitian sebelumnya.
+BAB 4 - ANALISIS DAN PEMBAHASAN
+Berisi analisis dan pembahasan yang mencakup analisis proses sistem berjalan, analisis masalah, business model canvas, aturan bisnis, identifikasi kebutuhan, use case, model data, struktur menu, rancangan antarmuka, strategi SEO, strategi marketing, serta rancangan masukan dan keluaran sistem.
+BAB 5 - PENUTUP
+Berisi penutup yang memuat kesimpulan berdasarkan hasil analisis, perancangan, implementasi, dan pengujian, serta saran untuk pengembangan sistem pada penelitian berikutnya.
+
+
+
+
+
+
+BAB II 
+STUDI PUSTAKA
+
+2.1.	Teori Umum
+2.1.1.	Sistem Informasi
+Laudon dan Laudon (2020) mendefinisikan sistem informasi secara teknis sebagai sekumpulan komponen yang saling terhubung untuk mengumpulkan, memproses, menyimpan, dan mendistribusikan informasi guna mendukung pengambilan keputusan, koordinasi, dan pengendalian dalam suatu organisasi. Lebih lanjut, sistem informasi juga membantu manajer dan pekerja dalam menganalisis permasalahan, memvisualisasikan subjek yang kompleks, serta menciptakan produk baru. Sistem informasi mencakup tiga aktivitas utama, yaitu masukan (input), pemrosesan (processing), dan keluaran (output) yang menghasilkan informasi yang dibutuhkan organisasi (Laudon & Laudon, 2020).
+Dalam konteks layanan dukungan teknis, sistem informasi berperan sebagai sarana untuk memastikan setiap keluhan pelanggan tercatat, ditangani, dan dapat dipantau statusnya secara terstruktur.
+2.1.2.	Analisis dan Perancangan Sistem
+Kendall dan Kendall (2019) mendefinisikan analisis sistem sebagai kegiatan yang mempelajari masalah yang ada dan kebutuhan pengguna sehingga dapat mengusulkan perbaikan serta menentukan spesifikasi kebutuhan sistem baru yang akan dikembangkan. Perancangan sistem menurut Kendall dan Kendall (2019) merupakan tahapan mengubah kebutuhan yang telah diidentifikasi menjadi spesifikasi detail yang menjadi panduan bagi pengembang dalam membangun sistem, mencakup perancangan proses, data, antarmuka, dan aturan bisnis.
+Pada penelitian ini, analisis dan perancangan dilakukan untuk membangun sistem ticket support yang sesuai dengan kebutuhan pelanggan, engineer, dan manajemen PT Intisoft Mitra Sejahtera, diwujudkan melalui model proses, model data, aturan bisnis, dan rancangan antarmuka.
+2.1.3.	Basis Data
+Silberschatz, Korth, dan Sudarshan (2019) mendefinisikan sistem manajemen basis data (DBMS) sebagai kumpulan data yang saling berkaitan beserta seperangkat program untuk mengakses data tersebut. Kumpulan data ini, yang biasa disebut basis data, memuat informasi yang relevan bagi suatu organisasi. Tujuan utama DBMS adalah menyediakan cara yang mudah dan efisien untuk menyimpan serta mengambil informasi.
+Penggunaan basis data relasional pada sistem ticket support diperlukan untuk menjaga konsistensi data pengguna, proyek, modul, tiket, histori, lampiran, dan laporan. Relasi antar tabel juga memudahkan penelusuran proses layanan dari awal hingga akhir.
+2.1.4. 	Aplikasi Berbasis Web
+Pressman dan Maxim (2019) mendefinisikan aplikasi berbasis web (WebApps) sebagai aplikasi perangkat lunak yang menggunakan internet atau intranet sebagai sarana pengiriman dan menggabungkan kemampuan komputasi, isi informasi, serta komunikasi dalam satu antarmuka yang dapat diakses melalui peramban web dari berbagai perangkat. WebApps bersifat network-intensive, terus berkembang dinamis, dan harus tersedia tanpa gangguan bagi pengguna dari berbagai lokasi.
+Keunggulan pendekatan web adalah kemudahan akses lintas perangkat, pemeliharaan terpusat, dan kemudahan distribusi pembaruan. Untuk layanan support, aplikasi web memungkinkan pelanggan, engineer, dan manajemen mengakses informasi yang sama secara cepat sesuai hak akses masing-masing.
+
+2.2 	Teori Khusus yang Berkaitan dengan Masalah
+2.2.1.	Customer Relationship Management
+Buttle dan Maklan (2019) mendefinisikan CRM sebagai strategi bisnis inti yang mengintegrasikan proses dan fungsi internal dengan jaringan eksternal untuk menciptakan dan menyampaikan nilai kepada pelanggan sasaran secara menguntungkan. CRM didasarkan pada data pelanggan yang berkualitas tinggi dan dimungkinkan oleh teknologi informasi. Lebih lanjut, Buttle dan Maklan (2019) membagi siklus pengelolaan pelanggan menjadi tiga tahap utama, yaitu acquire (mendapatkan pelanggan baru), enhance (meningkatkan nilai dan kepuasan pelanggan yang ada), dan retain (mempertahankan pelanggan agar tidak berpindah ke kompetitor).
+Dalam penelitian ini, fokus CRM berada pada tahap retain, yaitu mempertahankan klien institusi keuangan melalui layanan support yang responsif, transparan, dan terdokumentasi. Implementasi CRM pada sistem ini diwujudkan melalui penyimpanan data pelanggan, pengelolaan histori interaksi layanan, transparansi status tiket, pengukuran kepuasan melalui rating tiket, dan penyediaan laporan kepuasan pelanggan yang mendukung keputusan retensi klien.
+2.2.2.	Helpdesk dan Ticketing System
+Tarigan, Kusosi, dan Usri (2022) mendeskripsikan helpdesk sebagai fungsi layanan terorganisasi yang bertugas menerima, mencatat, dan menindaklanjuti pertanyaan, keluhan, atau gangguan teknis dari pengguna secara terstruktur. Siahaan dan Kelvin (2023) memperjelas bahwa ticketing system merupakan mekanisme pencatatan setiap permintaan layanan ke dalam nomor tiket unik agar setiap kasus dapat ditelusuri berdasarkan status, prioritas, penanggung jawab, dan histori penyelesaiannya.
+Sistem ticketing yang baik harus mendukung pencatatan yang konsisten, klasifikasi masalah, penugasan personel, eskalasi, monitoring, dan pelaporan.
+2.2.3.	Alur Status dan Penugasan Tiket
+Alur status tiket menentukan tahapan penanganan sejak tiket dibuat hingga ditutup oleh pelanggan. Pada sistem ini, status tiket dibagi menjadi Open, On Handle, Done IT, Closed, dan Re-handle. Setelah client membuat tiket dengan status Open, manager menugaskan tiket kepada engineer untuk ditangani sehingga statusnya menjadi On Handle. Setelah engineer selesai, status diubah menjadi Done IT, kemudian client dapat menutup tiket (Closed) disertai penilaian rating, atau mengembalikan tiket untuk ditangani ulang (Re-handle). Alur ini memastikan setiap perubahan status terdokumentasi pada histori dan dapat dipantau secara transparan oleh seluruh pihak yang berwenang.
+2.2.4.	Role Based Access Control
+Sandhu, Coyne, Feinstein, dan Youman (1996) memperkenalkan RBAC sebagai model pengendalian akses yang mengatur hak penggunaan sistem berdasarkan peran (role), di mana pengguna diberikan satu atau lebih peran dan setiap peran memiliki sekumpulan izin untuk mengakses sumber daya sistem. Model ini kemudian ditetapkan sebagai standar oleh National Institute of Standards and Technology (NIST) melalui publikasi NIST SP 800-162 sebagai kerangka acuan implementasi RBAC pada organisasi.
+Aplikasi ini menerapkan lima peran utama, yaitu admin, manager, engineer, super client, dan client. Peran super client merupakan peran khusus pada sisi pelanggan yang diberikan kepada kontak utama perusahaan klien; berbeda dengan peran client biasa yang hanya dapat melihat tiket yang ia buat sendiri, super client dapat melihat seluruh tiket yang berkaitan dengan perusahaannya dan membuat tiket baru atas nama perusahaan tersebut. Setiap peran memiliki hak akses berbeda terhadap fitur dashboard, pembuatan tiket, pembaruan tiket, persetujuan tiket, penghapusan tiket, dan laporan. Pendekatan ini penting untuk menjaga keamanan data dan mencegah penyalahgunaan fungsi sistem.
+2.2.5.	Unified Modeling Language
+Object Management Group (OMG, 2017) mendefinisikan Unified Modeling Language (UML) sebagai bahasa pemodelan tujuan umum dalam bidang rekayasa perangkat lunak yang menyediakan cara standar untuk memvisualisasikan perancangan suatu sistem. UML menyediakan berbagai jenis diagram yang mencakup aspek struktural (class diagram) maupun aspek perilaku (use case diagram, sequence diagram, activity diagram) yang dapat digunakan pada seluruh fase pengembangan sistem.
+Dalam penelitian ini, diagram UML yang digunakan meliputi use case diagram, activity diagram, class diagram, dan sequence diagram untuk menggambarkan aktor, kebutuhan fungsional, relasi data, alur proses bisnis, dan interaksi antar komponen sistem.
+Use Case Diagram
+Use case diagram menggambarkan interaksi antara aktor (pengguna atau sistem eksternal) dengan fungsi-fungsi yang disediakan oleh sistem. Diagram ini digunakan untuk mendefinisikan ruang lingkup sistem dan kebutuhan fungsional dari sudut pandang pengguna.
+Activity Diagram
+Activity diagram menggambarkan alur kerja atau proses bisnis suatu sistem secara berurutan, mencakup keputusan, percabangan, dan proses paralel. Diagram ini digunakan untuk memvisualisasikan proses berjalan dan proses usulan dalam penelitian ini.
+Class Diagram
+Class diagram menggambarkan struktur sistem dari sudut pandang kelas yang ada, mencakup atribut, metode, dan relasi antar kelas. Diagram ini digunakan untuk merancang struktur data dan keterhubungan entitas pada sistem ticket support.
+Sequence Diagram
+Sequence diagram menggambarkan urutan interaksi antar objek dalam sistem untuk menyelesaikan suatu skenario use case tertentu berdasarkan urutan waktu. Diagram ini digunakan untuk menggambarkan alur login, pembuatan tiket, dan pembaruan status tiket.
+2.2.6.	Pengujian Black Box
+Pressman dan Maxim (2019) mendefinisikan pengujian black box (juga disebut behavioral testing) sebagai teknik pengujian yang berfokus pada persyaratan fungsional perangkat lunak. Teknik ini merancang kasus uji berdasarkan spesifikasi fungsi sistem tanpa memperhatikan struktur kode internal, sehingga memungkinkan penguji memvalidasi apakah setiap fungsi menghasilkan keluaran yang sesuai untuk kondisi masukan yang diberikan.
+Pengujian dilakukan untuk memastikan fitur login, pembuatan tiket, pembaruan status, alur penanganan tiket, unggah lampiran, dashboard, laporan tiket, laporan kepuasan pelanggan, invoice mandays, laporan SLA breach, retention dashboard, dan pembuatan tiket via Telegram Bot berjalan sesuai kebutuhan pengguna.
+2.2.7.	Diagram Fishbone
+Diagram fishbone atau diagram tulang ikan diperkenalkan oleh Kaoru Ishikawa sebagai alat analisis sebab-akibat (cause-and-effect diagram) untuk mengidentifikasi dan mengkategorikan akar penyebab suatu permasalahan secara sistematis. Dalam penelitian ini, diagram fishbone digunakan untuk menganalisis penyebab permasalahan pada proses layanan dukungan teknis yang berjalan di PT Intisoft Mitra Sejahtera.
+2.2.8.	Flowchart
+Flowchart adalah diagram yang menggambarkan urutan langkah-langkah suatu proses atau algoritma menggunakan simbol-simbol standar yang dihubungkan dengan anak panah. Dalam penelitian ini, flowchart digunakan untuk menggambarkan alir tahapan penelitian pada Bab III serta struktur menu aplikasi dan struktur organisasi perusahaan.
+
+2.3 	Tools yang Digunakan
+2.3.1. 	Laravel
+Muhajir dan Darmanto (2026) menyebutkan bahwa Laravel adalah framework PHP open-source berbasis pola MVC (Model-View-Controller) yang menyederhanakan pengembangan aplikasi web dengan menyediakan struktur pengkodean yang ekspresif. Laravel dilengkapi dengan fitur routing, validasi, ORM Eloquent, migration, seeder, artisan CLI, dan manajemen autentikasi yang mempercepat pembangunan aplikasi serta menjaga keterbacaan kode.
+Pada penelitian ini, Laravel versi 10 digunakan sebagai fondasi seluruh logika aplikasi, pengelolaan basis data, dan sistem autentikasi.
+2.3.2. 	MySQL
+Silberschatz, Korth, dan Sudarshan (2019) menempatkan MySQL sebagai salah satu implementasi DBMS relasional yang paling banyak digunakan, yang menggunakan bahasa SQL (Structured Query Language) sebagai antarmuka standar untuk mendefinisikan, memanipulasi, dan mengontrol data. MySQL mendukung transaksi, integritas referensial melalui foreign key, dan pengindeksan yang mempercepat pengambilan data.
+MySQL dipilih pada penelitian ini karena stabil, kompatibel dengan Laravel, dan mendukung integritas data melalui relasi foreign key antarentitas seperti client, project, module, ticket, dan history.
+2.3.3. 	Metronic UI Template
+Metronic adalah template antarmuka pengguna berbasis Bootstrap yang menyediakan komponen siap pakai seperti card, tabel, badge, modal, dan navigasi responsif. Pada aplikasi ini, Metronic digunakan sebagai kerangka tampilan untuk semua halaman, mulai dari dashboard hingga laporan, sehingga konsistensi visual dapat terjaga tanpa perlu membangun komponen antarmuka dari awal.
+2.3.4.	Telegram Bot API
+Telegram Bot API adalah antarmuka pemrograman yang memungkinkan pengembang membangun bot pada platform pesan Telegram untuk berinteraksi dengan pengguna secara otomatis. Bot dapat menerima pesan teks, inline button, dan callback dari pengguna tanpa memerlukan akun berbayar.
+Pada penelitian ini, Telegram Bot API diintegrasikan sebagai kanal interaksi dua arah yang mencakup pembuatan tiket oleh client serta respons lanjutan setelah tiket dinyatakan selesai. Pengguna menghubungkan akun aplikasi dengan akun Telegram menggunakan perintah /link email@akun.com, dan dapat memutus koneksi menggunakan perintah /unlink. Satu akun Telegram hanya dapat dihubungkan ke satu akun sistem untuk menjaga keamanan data.
+
+2.4.	Penelitian Terdahulu
+Penelitian terdahulu diperlukan untuk menunjukkan posisi penelitian, kesenjangan riset, dan kontribusi yang ditawarkan. Topik yang relevan untuk penelitian ini meliputi CRM, helpdesk, ticketing system, kepuasan pelanggan, dan role based access control. Secara umum, penelitian-penelitian sebelumnya menunjukkan bahwa penerapan CRM berbasis web mampu meningkatkan kualitas interaksi dengan pelanggan, sedangkan implementasi ticketing system mampu mempercepat proses pencatatan dan penyelesaian masalah. Namun, masih terdapat kebutuhan akan sistem yang tidak hanya mencatat tiket, tetapi juga menyediakan laporan kepuasan pelanggan, dashboard kinerja per peran, pengelolaan manday, dan kontrol hak akses berlapis dalam satu aplikasi terintegrasi.
+Tabel 2.7 Penelitian Terdahulu
+
+
+
+
+
+
+
+
+
+
+
+
+
+BAB III 
+METODOLOGI PENELITIAN
+
+3.1. 	Tahapan Penelitian
+Penelitian ini dilakukan melalui tahapan yang terstruktur agar solusi yang dihasilkan dapat dipertanggungjawabkan secara akademik dan sesuai dengan kebutuhan pengguna di PT Intisoft Mitra Sejahtera. Setiap tahapan memiliki luaran yang menjadi masukan bagi tahapan berikutnya.
+Identifikasi masalah
+Tahap pertama dilakukan dengan memahami kondisi layanan dukungan teknis yang berjalan. Identifikasi dilakukan melalui pengamatan terhadap media komunikasi yang digunakan, alur penanganan keluhan, mekanisme koordinasi antarpetugas, dan ketersediaan informasi bagi manajemen. Hasil identifikasi berupa daftar permasalahan yang menjadi dasar perumusan masalah penelitian.
+Pengumpulan data. 
+Data dikumpulkan menggunakan empat metode, yaitu:
+Observasi. 
+Dilakukan terhadap proses penerimaan keluhan pelanggan, distribusi penugasan engineer, proses follow up, dan cara manajemen memantau penyelesaian masalah. Observasi bertujuan mengidentifikasi hambatan pada sistem berjalan secara langsung.
+Wawancara. 
+Dilakukan kepada pihak yang terlibat dalam proses layanan support, meliputi administrator, manager, engineer, Super Client klien, dan pengguna akhir. Wawancara difokuskan pada kebutuhan informasi, kendala operasional, dan harapan terhadap sistem yang diusulkan.
+Studi Dokumen. 
+Dilakukan dengan mempelajari format laporan keluhan, bukti komunikasi, data proyek, data modul aplikasi, dan dokumen kebutuhan maintenance. Studi dokumen membantu peneliti memahami entitas data yang harus tersedia dalam sistem.
+Studi Pustaka. 
+Dilakukan dengan mempelajari buku, jurnal, prosiding, dan dokumentasi framework yang relevan dengan topik CRM, helpdesk, ticketing system, basis data relasional, UML, dan pengujian sistem.
+Tahapan ini berupaya memahami secara menyeluruh terhadap proses bisnis berjalan, data entitas, dan referensi akademik yang mendukung perancangan sistem.
+Analisis kebutuhan
+Data yang telah dikumpulkan dianalisis untuk menentukan kebutuhan sistem. Analisis meliputi:
+Analisis proses bisnis berjalan menggunakan activity diagram dan fishbone diagram untuk mengidentifikasi akar masalah dari aspek manusia, metode, media, data, dan pengendalian.
+Identifikasi kebutuhan fungsional, yaitu login, pembuatan tiket (termasuk melalui Telegram Bot), pembaruan status, unggah lampiran bukti, persetujuan atau penolakan tiket oleh client, dashboard per peran, laporan tiket, laporan kepuasan pelanggan, invoice mandays, laporan SLA breach, dan retention dashboard.
+Identifikasi kebutuhan nonfungsional, yaitu kemudahan penggunaan, keamanan berbasis peran (RBAC), integritas data, dan akses melalui web.
+Penentuan aktor sistem beserta hak aksesnya, meliputi admin, manager, engineer, super client, dan client.
+Analisis data kepuasan pelanggan melalui agregasi nilai rating tiket untuk mendukung identifikasi klien yang membutuhkan perhatian khusus dalam konteks CRM retain. 
+Keluaran tahap ini berupa dokumen spesifikasi kebutuhan fungsional dan nonfungsional, daftar aktor, business model canvas, aturan bisnis, serta diagram fishbone analisis masalah.
+Perancangan sistem
+Perancangan sistem dilakukan menggunakan pendekatan terstruktur berbasis UML, business model analysis, dan model data relasional. Artefak yang dihasilkan meliputi:
+Business Model Canvas yang menjelaskan proposisi nilai, segmen pelanggan, saluran layanan, hubungan pelanggan, sumber pendapatan, sumber daya utama, aktivitas utama, mitra utama, dan struktur biaya sistem yang diusulkan.
+Aturan bisnis yang menjadi dasar pengendalian alur tiket, hak akses, dan evaluasi layanan.
+Use case diagram yang menggambarkan interaksi antara lima aktor dengan enam belas use case utama pada sistem.
+Use case narrative yang menjelaskan alur normal dan alternatif untuk setiap use case.
+Class diagram konseptual (tanpa method) yang menggambarkan entitas dan relasi data antar tabel.
+Spesifikasi basis data yang memuat struktur tabel, kunci utama, kunci tamu, tipe data, dan atribut penting.
+Rancangan antarmuka untuk halaman login, dashboard, daftar tiket, detail tiket, laporan tiket, laporan kepuasan pelanggan, invoice mandays, laporan SLA breach, dan retention dashboard.
+Struktur menu yang menggambarkan hierarki navigasi sistem per peran pengguna.
+Strategi SEO dan strategi marketing untuk mendukung visibilitas layanan support digital perusahaan.
+Keluaran tahap ini berupa dokumen rancangan yang siap dijadikan acuan implementasi.
+Implementasi sistem
+Rancangan yang telah disusun diimplementasikan menjadi aplikasi berbasis web menggunakan teknologi berikut:
+Bahasa pemrograman PHP dengan framework Laravel sebagai fondasi aplikasi.
+MySQL sebagai sistem manajemen basis data relasional.
+Blade Template Engine untuk pengelolaan tampilan.
+Metronic UI Template sebagai kerangka antarmuka pengguna.
+XAMPP sebagai lingkungan pengembangan lokal.
+Implementasi mengikuti pola Model-View-Controller (MVC) agar logika aplikasi, tampilan, dan pengolahan data terpisah dengan jelas. Pengendalian akses diimplementasikan menggunakan mekanisme Role Based Access Control (RBAC) yang membatasi fitur sesuai peran pengguna.
+Keluaran tahap ini berupa aplikasi CorSys Ticket Support CRM yang dapat dijalankan dan diuji.
+Pengujian sistem
+Pengujian dilakukan menggunakan metode black box testing berdasarkan skenario penggunaan utama. Skenario yang diuji meliputi:
+Validasi login sesuai kredensial dan peran pengguna.
+Keberhasilan pembuatan tiket oleh client.
+Keberhasilan alur status tiket: penugasan tiket oleh manager, pengerjaan oleh engineer hingga status Done IT, serta penutupan atau pengembalian tiket oleh client disertai rating.
+Keberhasilan unggah lampiran dan penyimpanan histori tiket.
+Keberhasilan pemunculan dashboard sesuai hak akses per peran.
+Keberhasilan pemunculan laporan tiket.
+Keberhasilan pemunculan laporan kepuasan pelanggan dengan filter periode dan klien, serta akurasi perhitungan rata-rata rating per klien.
+Keberhasilan pembuatan tiket melalui Telegram Bot oleh pengguna yang telah menghubungkan akun aplikasi dengan akun Telegram menggunakan perintah /link, serta keberhasilan pemutusan koneksi menggunakan /unlink.
+Keberhasilan alur respons client via Telegram: setelah tiket ditandai Done IT pada aplikasi web, bot mengirimkan notifikasi kepada client, dan client dapat menutup tiket beserta memberikan penilaian rating, atau mengembalikan tiket untuk re-handle melalui inline button tanpa membuka aplikasi web.
+Keberhasilan penyajian keluaran manajerial tambahan, yaitu invoice mandays, laporan SLA breach, dan retention dashboard sesuai filter dan hak akses pengguna.
+Hasil pengujian dinyatakan berhasil apabila keluaran sistem sesuai dengan skenario dan kebutuhan yang telah ditentukan.
+Evaluasi dan penyusunan laporan
+Hasil implementasi dan pengujian dievaluasi untuk memastikan kesesuaian antara sistem yang dibangun dengan kebutuhan yang telah diidentifikasi. Apabila ditemukan ketidaksesuaian, proses kembali ke tahap perancangan untuk dilakukan perbaikan. Seluruh proses penelitian kemudian didokumentasikan ke dalam laporan tugas akhir.
+Keterkaitan antar tahapan penelitian digambarkan pada diagram alir berikut.
+
+
+Gambar 3.1 Diagram Alir Tahapan Penelitian
+3.2. 	Perbedaan dari Penelitian Sebelumnya
+Penelitian ini membandingkan kontribusinya dengan lima penelitian terdahulu yang digunakan sebagai referensi pada Bab II. Perbedaan diuraikan sebagai berikut.
+Tarigan, R., Kusosi, I., & Usri, A. (2022). Perancangan Aplikasi Helpdesk Ticketing System Pada PT. Indonesia Nippon Seiki, Jurnal Sisfokom 11(1), 9–18.
+Penelitian Tarigan et al. menghasilkan sistem helpdesk dengan fitur pencatatan tiket, penugasan petugas, pembaruan status, dan pelaporan real time. Perbedaan penelitian ini terletak pada penambahan laporan kepuasan pelanggan berbasis rating tiket sebagai instrumen CRM retain, dashboard per peran pengguna, histori interaksi berlapis, dan pengelolaan manday pada tiket support. Penelitian ini juga menyasar konteks perusahaan penyedia solusi teknologi perbankan dengan klien institusi keuangan, bukan manufaktur.
+Siahaan, M. & Kelvin. (2023). Pengembangan Helpdesk Ticketing System berbasis Website dengan menggunakan metode SDLC, XP, dan Scrum, KLIK 4(3), 1399–1410.
+Penelitian Siahaan & Kelvin menggunakan pendekatan agile (XP dan Scrum) yang mempercepat siklus pengembangan. Perbedaan penelitian ini terletak pada penggunaan metode waterfall yang lebih sesuai untuk objek penelitian dengan kebutuhan yang sudah terdefinisi jelas, serta penambahan RBAC dengan lima peran pengguna yang berbeda, dashboard kinerja per peran, dan laporan kepuasan pelanggan sebagai komponen CRM yang tidak dibahas dalam penelitian tersebut.
+Muhajir, A. & Darmanto, E. (2026). Pembangunan Sistem Helpdesk Ticketing Berbasis Web Menggunakan Framework Laravel, JURPIKAT 7(2), 1599–1615.
+Penelitian Muhajir & Darmanto membangun sistem helpdesk berbasis Laravel dengan fitur manajemen tiket, notifikasi, dan laporan operasional. Meskipun menggunakan framework yang sama, penelitian ini menambahkan sistem penilaian kepuasan pelanggan per tiket, pengelolaan manday pada tiket support, dan laporan kepuasan pelanggan berbasis agregasi rating yang tidak tersedia pada sistem yang dikembangkan oleh Muhajir & Darmanto.
+Rezkika, W. R., Handayani, M., & Larasati, M. F. (2026). Implementasi Sistem Customer Relationship Management (CRM) berbasis website untuk pengelolaan membership dan loyalty point pada CV. Honda Karya Utama Kisaran. JUSTIAN: Jurnal Sistem Informasi Akuntansi, 7(1), 50–58.
+Penelitian tersebut mengimplementasikan CRM berbasis web untuk pengelolaan keanggotaan dan poin loyalitas pada segmen retail. Perbedaan mendasar penelitian ini terletak pada domain dan pendekatan CRM: penelitian ini berfokus pada CRM tahap retain dalam konteks layanan support IT kepada institusi keuangan, bukan pengelolaan membership konsumen akhir. Loyalitas diukur melalui rating kepuasan tiket, bukan poin transaksi pembelian.
+Nasich, A. K., Wicaksono, S. A., & Saputra, M. C. (2025). Implementasi Role Based Access Control (RBAC) dalam Sistem Informasi Manajemen Pelanggan dan Pembayaran Air Berbasis Web (studi pada PT Tirta Wangi Sejahtera). Jurnal Pengembangan Teknologi Informasi dan Ilmu Komputer, 9(9). Fakultas Ilmu Komputer, Universitas Brawijaya.
+Penelitian tersebut menerapkan RBAC dengan pendekatan Scenario-Driven Role Engineering pada sistem manajemen pelanggan PDAM. Perbedaan penelitian ini terletak pada konteks penerapan RBAC yang lebih kompleks karena melibatkan lima peran dengan alur kerja tiket yang saling bergantung (client, Super Client, engineer, manager, admin), serta penambahan laporan kepuasan pelanggan sebagai instrumen keputusan retensi klien yang tidak dibahas dalam penelitian tersebut.
+
+Secara keseluruhan, penelitian ini berkontribusi pada pengembangan sistem helpdesk yang tidak hanya menyelesaikan permasalahan operasional pencatatan tiket, tetapi juga mengintegrasikan pendekatan CRM retain melalui laporan kepuasan pelanggan, dashboard manajerial, dan pengelolaan manday pada tiket support dalam satu aplikasi terintegrasi untuk konteks perusahaan penyedia teknologi perbankan.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+BAB IV
+ANALISIS DAN PEMBAHASAN
+
+4.1.	Profil Organisasi
+Objek penelitian pada tugas akhir ini adalah PT Intisoft Mitra Sejahtera, sebuah perusahaan teknologi informasi yang bergerak di bidang solusi perbankan dan keuangan digital. Perusahaan ini dikenal melalui produk unggulannya, CorSys (Core Banking System), yang digunakan oleh berbagai institusi keuangan di Indonesia. Website resmi perusahaan dapat diakses melalui https://corsys.co.id.
+PT Intisoft Mitra Sejahtera berdiri sejak tahun 2000 dan telah berkiprah lebih dari dua dekade dalam dunia teknologi informasi di Indonesia. Dengan pengalaman lebih dari 22 tahun, perusahaan telah melayani lebih dari 51 klien aktif dari segmen institusi keuangan, termasuk BPR (Bank Perkreditan Rakyat), BPRS (Bank Pembiayaan Rakyat Syariah), Bank Umum, Koperasi, dan Multifinance. Perusahaan mencatatkan uptime sistem sebesar 99,9% dan didukung oleh lebih dari 22 mitra teknologi.
+Bisnis utama perusahaan meliputi:
+Core Banking System (CBS) — solusi perbankan terintegrasi yang mencakup pengelolaan transaksi, rekening, dan pelaporan.
+Mobile Banking — layanan perbankan digital berbasis aplikasi untuk nasabah institusi klien.
+Loan Origination — sistem manajemen pengajuan dan persetujuan kredit.
+Core Supply Chain Management — pengelolaan rantai pasok untuk institusi keuangan.
+API Connection — integrasi antarsistem melalui antarmuka pemrograman aplikasi.
+Virtual Account — sistem rekening virtual untuk pengelolaan pembayaran.
+Interbank Transfer — layanan transfer antar bank.
+e-KYC / Digital Customer Registration — pendaftaran nasabah secara digital berbasis verifikasi identitas.
+Produk unggulan yang menjadi inti bisnis adalah CorSys Core Banking System, yang dirancang dengan tagline "Built for clarity, compliance, and controlled growth". Produk ini mencakup 15 modul pendukung yang terintegrasi untuk memenuhi kebutuhan operasional institusi keuangan secara menyeluruh. Layanan support pasca implementasi menjadi titik kontak utama antara PT Intisoft Mitra Sejahtera dengan kliennya, sehingga pengelolaan tiket support yang terstruktur menjadi kebutuhan operasional yang krusial.
+Visi perusahaan adalah menjadi mitra solusi teknologi informasi terpercaya bagi dunia usaha Indonesia, khususnya di bidang teknologi finansial dan perbankan. Misi perusahaan adalah menyediakan solusi teknologi perbankan yang handal, menjaga kualitas layanan purnajual secara konsisten, serta mendukung pertumbuhan institusi keuangan klien melalui inovasi digital yang berkelanjutan.
+Berdasarkan diagram di atas, struktur internal perusahaan terdiri atas:
+Staff (1 sampai n), berada di bawah masing-masing Project Manager dan bertanggung jawab terhadap analisis masalah teknis, penanganan tiket, pengecekan hasil, serta dokumentasi perbaikan sistem. Dalam sistem, jabatan ini dipetakan ke peran Engineer dan menjalankan proses penugasan maupun penyelesaian tiket melalui aplikasi web.
+Project Manager (1 sampai n), masing-masing bertanggung jawab terhadap pengawasan layanan support untuk proyek atau tim yang dikelolanya, termasuk evaluasi kinerja staff, monitoring penyelesaian tiket, dan analisis kepuasan pelanggan. Setiap Project Manager membawahi satu atau lebih Staff. Dalam sistem, jabatan ini dipetakan ke peran Manager.
+Admin, bertanggung jawab terhadap pengelolaan master data, pengguna, referensi sistem, dan kontrol administratif aplikasi. Admin berada langsung di bawah Direksi dan bersifat lintas proyek.
+Client, merupakan pengguna operasional dari sisi klien yang menyampaikan keluhan, permintaan perubahan, dan melakukan evaluasi atas layanan yang diterima. Client yang menghubungkan akun Telegram dapat membuat tiket, memeriksa status tiket terakhir, menutup atau mengembalikan tiket, serta memberikan rating penilaian melalui bot.
+Selain struktur internal di atas, terdapat dua pihak eksternal dari sisi klien yang berinteraksi langsung dengan sistem:
+Project Manager (Manager) memiliki wewenang memantau dashboard kinerja, laporan tiket, invoice manday, laporan kepuasan pelanggan, dan progres kerja tim support.
+Admin memiliki wewenang mengelola data client, project, module, user, issue type, dan referensi status sistem.
+Wewenang dan tanggung jawab masing-masing pihak adalah:
+Project Manager (Manager) memiliki wewenang memantau dashboard kinerja, laporan tiket, laporan kepuasan pelanggan, dan progres kerja tim support.
+Admin memiliki wewenang mengelola data client, project, module, user, dan issue type.
+Staff (Engineer) memiliki tanggung jawab menjalankan proses penanganan tiket sesuai target waktu kerja.
+Super client dan client memiliki wewenang memantau perkembangan tiket serta memberikan persetujuan, penolakan, dan penilaian rating atas hasil penyelesaian.
+
+Gambar 4.1 Struktur Organisasi PT Intisoft Mitra Sejahtera yang Relevan dengan Penelitian
+
+4.2.	Analisis Sistem Berjalan
+4.2.1.	Analisis Proses Bisnis
+Sebelum sistem usulan diterapkan, proses layanan support umumnya berlangsung secara manual melalui beberapa media komunikasi, seperti pesan instan, telepon, dan email. Pelanggan menyampaikan keluhan kepada pihak internal, kemudian petugas internal meneruskan informasi tersebut kepada engineer yang tersedia. Selanjutnya, engineer melakukan perbaikan dan memberikan kabar perkembangan melalui media komunikasi yang sama.
+Permasalahan pada proses bisnis berjalan adalah tidak adanya media tunggal yang menyimpan nomor tiket, histori penanganan, status, prioritas, dan bukti penyelesaian. Akibatnya, pelanggan harus bertanya ulang untuk mengetahui progres, sedangkan manager kesulitan memonitor pekerjaan yang belum selesai atau yang melewati target.
+Activity diagram proses bisnis berjalan dapat digambarkan sebagai berikut.
+
+Gambar 4.2 Activity Diagram Proses Bisnis Berjalan
+
+4.2.2.	Analisis Masalah
+Berdasarkan proses bisnis yang berjalan, masalah utama yang dihadapi organisasi adalah sebagai berikut.
+Koordinasi antarpetugas masih bergantung pada komunikasi manual.
+Alur penanganan tiket belum memiliki standar yang baku dari pembuatan hingga penyelesaian.
+Data histori, prioritas, dan bukti penyelesaian belum terdokumentasi secara konsisten.
+Informasi layanan tersebar di banyak media sehingga sulit ditelusuri.
+Dashboard kinerja dan laporan manajerial belum tersedia secara memadai.
+Fishbone diagram untuk menggambarkan akar masalah adalah sebagai berikut.
+
+Gambar 4.3 Fishbone Diagram Analisis Masalah
+
+4.2.3.	Identifikasi Kebutuhan
+Kebutuhan: Pengendalian prioritas dan penanggung jawab. Masalah: Tidak ada klasifikasi urgensi dan penugasan yang terdokumentasi. Usulan: Sistem menyediakan priority, status workflow, dan pencatatan handler atau checker.
+Kebutuhan: Laporan operasional dan manajerial. Masalah: Manager sulit mengevaluasi performa layanan dan penggunaan manday. Usulan: Sistem menyediakan dashboard, laporan tiket, dan invoice manday.
+Kebutuhan: Monitoring status penanganan tiket. Masalah: Pelanggan dan manager tidak dapat melihat progres tiket secara real time. Usulan: Sistem menyediakan perubahan status bertahap, histori aktivitas, dan tampilan detail tiket.
+Kebutuhan: Laporan kepuasan pelanggan dan retensi. Masalah: Manajemen tidak memiliki data agregat mengenai tingkat kepuasan klien berdasarkan penilaian tiket yang diselesaikan, sehingga klien yang berisiko berpindah tidak dapat diidentifikasi secara proaktif. Usulan: Sistem menyediakan laporan kepuasan pelanggan yang menampilkan rata-rata rating per klien per periode waktu disertai indikator status kepuasan, serta retention dashboard yang menyoroti client berisiko, watch list, dan kontrak mandays yang segera berakhir.
+
+4.2.4. Business Model Canvas
+Business Model Canvas digunakan untuk memperlihatkan keterkaitan antara layanan support PT Intisoft Mitra Sejahtera dengan rancangan sistem CRM yang diusulkan. Fokus utamanya adalah memperkuat tahap retain melalui layanan purnajual yang lebih terukur, transparan, dan responsif.
+Customer Segments: Klien institusi keuangan pengguna produk CorSys, terdiri dari kontak utama perusahaan (super client) dan pengguna operasional (client).
+Value Propositions: Penanganan tiket terstruktur, histori layanan terdokumentasi, transparansi progres, evaluasi kepuasan berbasis rating, dan identifikasi dini klien berisiko churn.
+Channels: Aplikasi web CorSys Ticket Support CRM, Telegram Bot, dan komunikasi tindak lanjut oleh tim support.
+Customer Relationships: Layanan support berkelanjutan, notifikasi update tiket, konfirmasi penyelesaian, dan pengukuran kepuasan pelanggan.
+Revenue Streams: Pendapatan maintenance, support berbayar berdasarkan overused mandays, dan peluang perpanjangan kontrak melalui peningkatan retensi.
+Key Resources: Data klien, data project dan module, engineer support, infrastruktur aplikasi web, basis data, dan integrasi Telegram Bot.
+Key Activities: Pencatatan tiket, penugasan engineer, pembaruan status, pengelolaan mandays, penyusunan laporan, dan evaluasi kepuasan klien.
+Key Partners: Klien perusahaan, tim internal support, pengelola infrastruktur TI, dan penyedia layanan Telegram Bot API.
+Cost Structure: Biaya pengembangan dan pemeliharaan aplikasi, infrastruktur server, tenaga support, dan monitoring layanan.
+
+4.2.5. Aturan Bisnis
+Aturan bisnis utama yang diterapkan pada sistem usulan adalah sebagai berikut.
+1. Setiap tiket harus terkait dengan satu project, satu module, dan satu jenis issue yang valid.
+2. Nomor tiket dibuat otomatis dan harus unik agar histori layanan dapat ditelusuri dengan konsisten.
+3. Client hanya dapat melihat tiket yang dibuatnya sendiri, sedangkan super client dapat melihat seluruh tiket yang terkait dengan perusahaannya.
+4. Ticket yang masih Open atau Re-handle hanya dapat diambil atau ditugaskan oleh pihak internal sesuai hak akses perannya.
+5. Perubahan status tiket harus mengikuti alur flow yang valid, sehingga pengguna tidak dapat melompati tahapan secara sembarang.
+6. Setiap perubahan penting pada tiket wajib menghasilkan histori aktivitas agar audit trail tetap terjaga.
+7. Lampiran dapat ditambahkan saat pembuatan tiket maupun saat pembaruan tiket sebagai bukti atau informasi pendukung.
+8. Ticket yang telah berstatus Done IT hanya dapat ditutup atau dikembalikan untuk Re-handle oleh client atau super client.
+9. Rating kepuasan hanya dapat diberikan setelah tiket ditutup, baik melalui aplikasi web maupun melalui notifikasi Telegram.
+10. Penghitungan invoice mandays hanya dilakukan pada penggunaan support yang melebihi kuota kontrak dan belum pernah di-invoice sebelumnya.
+11. Laporan SLA breach hanya menampilkan tiket yang melewati target SLA sesuai parameter filter periode dan hak akses pengguna.
+12. Retention dashboard hanya dapat diakses pihak manajerial internal karena berisi informasi risiko churn dan rekomendasi tindak lanjut klien.
+
+
+
+
+
+4.3.	Perancangan Sistem Usulan
+4.3.1.	Model Sistem
+Use Case Diagram
+Use case utama pada sistem meliputi login, melihat dashboard, mengelola profil, membuat tiket, melihat daftar tiket, melihat detail tiket, memperbarui status tiket, mengunggah lampiran bukti, menutup atau mengembalikan tiket, melihat laporan tiket, melihat laporan kepuasan pelanggan, melihat invoice mandays, melihat laporan SLA breach, melihat retention dashboard, serta membuat tiket dan merespons notifikasi via Telegram.
+
+Gambar 4.4 Use Case Diagram
+Use Case Narrative
+Deskripsi use case utama disajikan sebagai berikut.
+
+Tabel 4.1 Use Case Narrative: Login
+			
+Tabel 4.2 Use Case Narrative: Buat Tiket
+			
+Tabel 4.3 Use Case Narrative: Update Status Tiket
+
+			
+
+
+Perancangan antarmuka pada sistem ini menekankan kemudahan navigasi, kejelasan status tiket, dan pemisahan informasi berdasarkan peran pengguna. Pendekatan UI/UX dirancang agar client dapat melaporkan masalah dengan cepat, engineer dapat fokus pada antrean kerja, dan manager memperoleh informasi evaluatif tanpa harus menelusuri data mentah terlebih dahulu.
+Prinsip perancangannya meliputi konsistensi navigasi melalui sidebar dan subheader, penggunaan card dan badge status untuk mempercepat pembacaan kondisi tiket, pemisahan tampilan berdasarkan peran, penyediaan aksi utama langsung pada halaman detail tiket, serta dukungan interaksi mobile ringan melalui Telegram Bot.
+Rancangan antarmuka utama pada sistem adalah:
+Tabel 4.4 Use Case Narrative: Tutup atau Kembalikan Tiket
+			
+Tabel 4.5 Use Case Narrative: Lihat Laporan Kepuasan Pelanggan
+
+Tabel 4.6 Use Case Narrative: Buat Tiket via Telegram
+
+
+4.3.5. Strategi SEO
+Karena sistem yang dibangun merupakan aplikasi support B2B yang berhubungan dengan loyalitas pelanggan, strategi SEO difokuskan pada penguatan kehadiran digital perusahaan dan kemudahan penemuan informasi layanan, bukan pada transaksi publik seperti e-commerce.
+Strategi SEO yang diusulkan adalah mengoptimalkan halaman website perusahaan mengenai layanan support dan maintenance CorSys, menyusun struktur judul halaman serta meta description yang konsisten, menyediakan konten edukatif seperti FAQ atau studi kasus layanan, menghubungkan halaman layanan dengan portal support dan panduan Telegram Bot, serta menjaga performa teknis website pada desktop dan mobile.
+
+4.3.6. Strategi Marketing
+Strategi marketing pada penelitian ini diarahkan untuk mendukung retensi dan kepercayaan klien, bukan akuisisi massal pengguna umum. Fokusnya adalah menjaga kualitas hubungan layanan setelah implementasi sistem.
+Strategi marketing yang diusulkan adalah menjadikan dashboard kepuasan pelanggan dan retention dashboard sebagai alat evaluasi berkala, menawarkan transparansi layanan support sebagai nilai tambah saat perpanjangan maintenance contract, menggunakan data histori tiket dan rating sebagai bahan review layanan, menyampaikan kemudahan akses web dan Telegram Bot sebagai bagian komunikasi purnajual, serta menindaklanjuti klien kategori watch list atau at risk secara personal.
+
+Tabel 4.7 Use Case Narrative: Kelola Tiket via Notifikasi Telegram
+
+Proses Bisnis Usulan
+Proses bisnis usulan menempatkan sistem sebagai pusat pencatatan layanan. Client membuat tiket melalui aplikasi, sistem memberi nomor tiket, engineer memperbarui progres melalui perubahan status, client memantau progres secara langsung, dan manager memperoleh laporan untuk pengendalian layanan.
+
+Gambar 4.5 Activity Diagram Proses Bisnis Usulan
+4.3.2. Model Data
+Pemodelan Data Konseptual
+Model data konseptual sistem divisualisasikan sebagai berikut.
+
+Gambar 4.6 Class Diagram
+
+
+
+Spesifikasi Basis Data
+Tabel utama yang digunakan adalah clients, users, projects, modules, issue_types, tickets, histories, images, flows, mandays, dan invoices. Status tiket direpresentasikan melalui flow_id yang merujuk ke tabel flows, dengan state utama Open, On Handle, Done IT, Closed, dan Re-handle. Tabel-tabel tersebut mendukung pengelolaan data master, transaksi tiket, histori aktivitas, pengendalian alur kerja, evaluasi SLA, dan pengelolaan tagihan mandays secara terintegrasi.
+Estimasi Kebutuhan Simpanan Data
+Dengan asumsi 1.000 tiket per tahun, rata-rata 3 histori per tiket, dan 1 sampai 2 lampiran per tiket, maka kebutuhan penyimpanan akan bertambah terutama pada direktori file unggahan. Oleh karena itu, strategi backup dan manajemen file harus diperhatikan pada implementasi produksi.
+
+4.3.3.	Struktur Menu/Tampilan
+Struktur menu utama sistem dapat digambarkan sebagai berikut.
+4.3.4. User Interface dan User Experience Design
+Gambar 4.7 Struktur Menu Sistem
+
+
+Halaman login untuk autentikasi pengguna.
+Dashboard untuk menampilkan ringkasan sesuai peran.
+Halaman daftar tiket untuk monitoring operasional.
+Halaman form tiket untuk pencatatan keluhan atau permintaan.
+Halaman detail tiket untuk histori, lampiran, dan update status.
+Halaman laporan tiket untuk rekap periodik.
+4.3.7. Rancangan Masukan
+
+4.3.5.	Rancangan Masukan
+		Rancangan masukan utama pada sistem adalah:
+Tabel 4.8 Rancangan Masukan Form Login
+
+Tabel 4.9 Rancangan Masukan Form Pembuatan Tiket
+
+Tabel 4.10 Rancangan Masukan Form Update Tiket
+
+4.3.8. Rancangan Keluaran
+
+4.3.6.	Rancangan Keluaran
+Rancangan keluaran utama pada sistem adalah:
+
+Tabel 4.12 Rancangan Keluaran Dashboard Operasional
+
+Tabel 4.13 Rancangan Keluaran Laporan Tiket
+
+4.3.9. Sequence Diagram
+
+4.3.7.	Sequence Diagram
+Sequence diagram login ditunjukkan sebagai berikut.
+
+Gambar 4.8 Sequence Diagram Login
+
+		Sequence diagram pembuatan tiket ditunjukkan sebagai berikut.
+
+Gambar 4.9 Sequence Diagram Pembuatan Tiket
+
+Sequence diagram update tiket ditunjukkan sebagai berikut.
+
+Gambar 4.10 Sequence Diagram Update Tiket
+
+
+BAB V 
+KESIMPULAN DAN SARAN
+
+5.1.	Kesimpulan
+Berdasarkan hasil analisis, perancangan, implementasi, dan pengujian, dapat disimpulkan bahwa:
+Permasalahan utama pada proses layanan support terletak pada pencatatan keluhan yang belum terpusat, alur penanganan yang belum baku, histori yang belum terdokumentasi dengan baik, dan keterbatasan informasi bagi manajemen maupun pelanggan.
+Aplikasi CorSys Ticket Support CRM berhasil dirancang sebagai sistem informasi berbasis web yang mendukung proses layanan pelanggan secara lebih terintegrasi melalui fitur login, dashboard, pembuatan tiket, pengelolaan status, histori, lampiran, laporan tiket, laporan kepuasan pelanggan, dan integrasi Telegram Bot yang mencakup pembuatan tiket, pengecekan status tiket terakhir, penutupan oleh client, re-handle, dan pemberian rating.
+Konsep CRM pada tahap retain diterapkan secara konkret melalui transparansi progres layanan, histori interaksi, evaluasi hasil penyelesaian berbasis rating, laporan kepuasan pelanggan per klien, dan widget kepuasan pada dashboard manajerial. Pendekatan ini membantu PT Intisoft Mitra Sejahtera mengidentifikasi klien dengan tingkat kepuasan rendah dan mengambil tindakan retensi secara proaktif.
+Sistem menerapkan pengendalian akses berbasis peran sehingga fitur yang diakses oleh admin, manager, engineer, super client, dan client dapat dibedakan sesuai kebutuhan kerja masing-masing. Peran super client memberikan visibilitas tiket seluruh perusahaan kepada kontak utama klien tanpa memerlukan hak akses admin.
+Model data yang menghubungkan klien, pengguna, proyek, modul, jenis issue, tiket, histori, lampiran, flow status, mandays, dan invoice menunjukkan bahwa sistem memiliki kompleksitas yang memadai untuk mendukung kebutuhan operasional dan layak dijadikan objek penelitian tugas akhir.
+Hasil pengujian fungsional menunjukkan bahwa fitur utama sistem berjalan sesuai skenario, sehingga aplikasi dapat digunakan sebagai dasar implementasi layanan support yang lebih efektif dan terukur.
+
+5.2.	Saran
+Saran yang dapat diberikan untuk pengembangan sistem berikutnya adalah:
+Menambahkan fitur notifikasi otomatis melalui email atau WhatsApp agar pengguna memperoleh pembaruan status tiket secara real time.
+Menambahkan modul knowledge base atau FAQ agar pelanggan dapat menemukan solusi mandiri untuk masalah yang berulang.
+Menambahkan visualisasi analitik yang lebih mendalam, seperti waktu rata-rata penyelesaian, tren jenis masalah per periode, dan pengembangan lanjutan dari laporan SLA yang sudah tersedia.
+Mengembangkan integrasi dengan sistem project management atau customer portal lain agar data layanan menjadi lebih terpadu.
+Menambahkan mekanisme notifikasi otomatis kepada manager atau tim support apabila rata-rata kepuasan pelanggan suatu klien turun di bawah ambang batas tertentu (misalnya rata-rata rating < 3 dalam satu bulan), sehingga tindakan preventif dapat dilakukan sebelum klien memutuskan hubungan kerja.
+Melakukan pengujian lanjutan pada aspek keamanan, performa, dan penerimaan pengguna untuk meningkatkan kualitas implementasi di lingkungan produksi.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DAFTAR PUSTAKA
+
+Buttle, F. & Maklan, S. (2019). Customer Relationship Management: Concepts and Technologies (4th ed.). Routledge.
+
+Kendall, K.E. & Kendall, J.E. (2019). Systems Analysis and Design (10th ed.). Pearson Education.
+
+Laudon, K.C. & Laudon, J.P. (2020). Management Information Systems: Managing the Digital Firm (16th ed.). Pearson Education.
+
+Muhajir, A. & Darmanto, E. (2026). Pembangunan Sistem Helpdesk Ticketing Berbasis Web Menggunakan Framework Laravel. JURPIKAT (Jurnal Pengabdian Kepada Masyarakat), 7(2), 1599–1615. https://doi.org/10.37339/jurpikat.v7i2.3206
+
+Nasich, A. K., Wicaksono, S. A., & Saputra, M. C. (2025). Implementasi Role Based Access Control (RBAC) dalam Sistem Informasi Manajemen Pelanggan dan Pembayaran Air Berbasis Web (Studi pada PT Tirta Wangi Sejahtera). Jurnal Pengembangan Teknologi Informasi dan Ilmu Komputer (J-PTIIK), 9(9). Universitas Brawijaya.
+
+Object Management Group (OMG). (2017). OMG Unified Modeling Language Specification, Version 2.5.1. Object Management Group. https://www.omg.org/spec/UML/2.5.1/
+
+Pressman, R.S. & Maxim, B.R. (2019). Software Engineering: A Practitioner's Approach (9th ed.). McGraw-Hill Education.
+
+Rezkika, W. R., Handayani, M., & Larasati, M. F. (2026). Implementasi Sistem Customer Relationship Management (CRM) Berbasis Website untuk Pengelolaan Membership dan Loyalty Point pada CV. Honda Karya Utama Kisaran. Jurnal Sistem Informasi Akuntansi (JUSTIAN), 7(1), 50–58. Universitas Bina Sarana Informatika. https://doi.org/10.31294/justian.v7i1.12220
+
+Sandhu, R.S., Coyne, E.J., Feinstein, H.L. & Youman, C.E. (1996). Role-Based Access Control Models. IEEE Computer, 29(2), 38–47. https://doi.org/10.1109/2.485845
+
+Siahaan, M. & Kelvin. (2023). Pengembangan Helpdesk Ticketing System berbasis Website dengan menggunakan metode SDLC, XP, dan Scrum. KLIK: Kajian Ilmiah Informatika dan Komputer, 4(3), 1399–1410. https://djournals.com/klik/article/view/1400
+
+Silberschatz, A., Korth, H.F. & Sudarshan, S. (2019). Database System Concepts (7th ed.). McGraw-Hill Education.
+
+Tarigan, R., Kusosi, I. & Usri, A. (2022). Perancangan Aplikasi Helpdesk Ticketing System Pada PT. Indonesia Nippon Seiki. Jurnal Sisfokom (Sistem Informasi dan Komputer), 11(1), 9–18. https://doi.org/10.32736/sisfokom.v11i1.1271
+
+
+
+
+DAFTAR LAMPIRAN
+
+Lampiran A.1
+Proses Manual
+
+Gambar Lampiran A.1 Tampilan Alur Manual Tiket Baru ke On Handle
+
+Lampiran A.2
+Proses Manual
+
+Gambar Lampiran A.2 Tampilan Alur Manual Progress Tiket
+
+Lampiran A.3
+Proses Manual
+
+Gambar Lampiran A.3 Tampilan Alur Manual Penutupan Tiket
+
+Lampiran B.1
+Dokumen Sistem Berjalan
+
+Gambar Lampiran B.1 Placeholder Dokumen Masukan Sistem Berjalan - Permintaan Dukungan Pelanggan
+[Tambahkan bukti dokumen/chat/form yang benar-benar digunakan pada sistem berjalan sebelum aplikasi usulan]
+
+Lampiran B.2
+Dokumen Sistem Berjalan
+
+Gambar Lampiran B.2 Placeholder Dokumen Masukan Sistem Berjalan - Detail Penanganan Keluhan
+[Tambahkan bukti dokumen/chat/form lanjutan yang benar-benar digunakan pada sistem berjalan]
+
+
+Lampiran D.1
+Tampilan Aplikasi Web
+
+Gambar Lampiran D.1 Tampilan Form Login
+
+Lampiran C.1
+Tampilan Aplikasi Web
+
+Gambar Lampiran C.1 Tampilan Halaman Dashboard Operasional
+
+Lampiran E.1
+Tampilan Aplikasi Web
+
+Gambar Lampiran E.1 Tampilan Halaman Data Client
+
+Lampiran D.4
+Tampilan Aplikasi Web
+
+Gambar Lampiran D.4 Tampilan Form Master Data (Client)
+
+Lampiran E.2
+Tampilan Aplikasi Web
+
+Gambar Lampiran E.2 Tampilan Halaman Detail Client
+
+Lampiran E.3
+Tampilan Aplikasi Web
+
+Gambar Lampiran E.3 Tampilan Halaman Data Project
+
+Lampiran E.4
+Tampilan Aplikasi Web
+
+Gambar Lampiran E.4 Tampilan Form Data Project
+
+Lampiran E.5
+Tampilan Aplikasi Web
+
+Gambar Lampiran E.5 Tampilan Halaman Data Module
+
+Lampiran E.6
+Tampilan Aplikasi Web
+
+Gambar Lampiran E.6 Tampilan Form Data Module
+
+Lampiran E.7
+Tampilan Aplikasi Web
+
+Gambar Lampiran E.7 Tampilan Halaman Data Tipe Issue
+
+Lampiran E.8
+Tampilan Aplikasi Web
+
+Gambar Lampiran E.8 Tampilan Form Data Tipe Issue
+
+Lampiran E.9
+Tampilan Aplikasi Web
+
+Gambar Lampiran E.9 Tampilan Halaman Data User
+
+Lampiran E.10
+Tampilan Aplikasi Web
+
+Gambar Lampiran E.10 Tampilan Form Data User
+
+Lampiran E.11
+Tampilan Aplikasi Web
+
+Gambar Lampiran E.11 Tampilan Halaman Profil Pengguna
+
+Lampiran E.12
+Tampilan Aplikasi Web
+
+Gambar Lampiran E.12 Tampilan Halaman Daftar Tiket
+
+Lampiran D.2
+Tampilan Aplikasi Web
+
+Gambar Lampiran D.2 Tampilan Form Pembuatan Tiket
+
+Lampiran D.3
+Tampilan Aplikasi Web
+
+Gambar Lampiran D.3 Tampilan Form Update Tiket
+
+Lampiran E.13
+Tampilan Aplikasi Web
+
+Gambar Lampiran E.13 Tampilan Halaman Penutupan Tiket
+
+Lampiran E.14
+Tampilan Aplikasi Web
+
+Gambar Lampiran E.14 Tampilan Halaman Tiket Status Done IT
+
+Lampiran C.2
+Tampilan Aplikasi Web
+
+Gambar Lampiran C.2 Tampilan Halaman Laporan Tiket
+
+Lampiran C.3
+Tampilan Aplikasi Web
+
+Gambar Lampiran C.3 Tampilan Halaman Laporan Kepuasan Pelanggan
+
+Lampiran C.4
+Tampilan Aplikasi Web
+
+Gambar Lampiran C.4 Placeholder Halaman Invoice Mandays
+[Tambahkan screenshot halaman invoice mandays dari menu Ticket -> Invoice Mandays]
+
+Lampiran C.5
+Tampilan Aplikasi Web
+
+Gambar Lampiran C.5 Placeholder Halaman Laporan SLA Breach
+[Tambahkan screenshot halaman SLA breach dari menu Ticket -> SLA]
+
+Lampiran C.6
+Tampilan Aplikasi Web
+
+Gambar Lampiran C.6 Placeholder Halaman Retention Dashboard
+[Tambahkan screenshot halaman dashboard retention dari menu Dashboard -> Retention]
+
+Lampiran F.1
+Tampilan Telegram Bot
+
+Gambar Lampiran F.1 Tampilan Telegram Start
+
+Lampiran F.2
+Tampilan Telegram Bot
+
+Gambar Lampiran F.2 Tampilan Daftar Perintah Telegram
+
+Lampiran F.3
+Tampilan Telegram Bot
+
+Gambar Lampiran F.3 Tampilan Proses Link Akun Telegram
+
+Lampiran F.4
+Tampilan Telegram Bot
+
+Gambar Lampiran F.4 Tampilan Panduan Telegram Bot
+
+Lampiran F.5
+Tampilan Telegram Bot
+
+Gambar Lampiran F.5 Tampilan Telegram Buat Tiket Baru
+
+Lampiran F.6
+Tampilan Telegram Bot
+
+Gambar Lampiran F.6 Tampilan Telegram Pilih Modul
+
+Lampiran F.7
+
+
+Gambar Lampiran F.7 Tampilan Telegram Pilih Jenis Ticket
+
+Lampiran F.8
+Tampilan Telegram Bot
+
+Gambar Lampiran F.8 Tampilan Telegram Isi Subject
+
+Lampiran F.9
+Tampilan Telegram Bot
+
+Gambar Lampiran F.9 Tampilan Telegram Isi Deskripsi
+
+Lampiran F.10
+Tampilan Telegram Bot
+
+Gambar Lampiran F.10 Tampilan Telegram Tiket Berhasil Dibuat
+
+
+Tampilan Telegram Bot
+
+
+
+Lampiran F.11
+Tampilan Telegram Bot
+
+Gambar Lampiran F.11 Tampilan Telegram Tutup Tiket
+
+Lampiran F.12
+Tampilan Telegram Bot
+
+Gambar Lampiran F.12 Tampilan Telegram Pemberian Rating
+
+Lampiran F.13
+Tampilan Telegram Bot
+
+Gambar Lampiran F.13 Tampilan Telegram Tiket Berhasil Ditutup

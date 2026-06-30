@@ -1,0 +1,24 @@
+flowchart TD
+    A([Mulai]) --> B[Identifikasi Masalah]
+    B --> C[Pengumpulan Data]
+    C --> C1[Observasi]
+    C --> C2[Wawancara]
+    C --> C3[Studi Dokumen]
+    C --> C4[Studi Pustaka]
+    C1 --> D[Analisis Kebutuhan Sistem]
+    C2 --> D
+    C3 --> D
+    C4 --> D
+    D --> E[Perancangan Sistem]
+    E --> E1[Use Case dan Aturan Bisnis]
+    E --> E2[Model Data dan Basis Data]
+    E --> E3[Rancangan Antarmuka]
+    E1 --> F[Implementasi Aplikasi]
+    E2 --> F
+    E3 --> F
+    F --> G[Pengujian Black Box]
+    G --> H{Sesuai Kebutuhan?}
+    H -- Tidak --> E
+    H -- Ya --> I[Evaluasi Hasil]
+    I --> J[Penyusunan Laporan]
+    J --> K([Selesai])
